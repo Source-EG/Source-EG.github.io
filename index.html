@@ -3,40 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سورس - Source EG | صانع بوتات تيليجرام مجاناً</title>
+<title>سورس - Source EG | المنصة البرمجية لصناعة بوتات تيليجرام</title>
 <meta name="description" content="الموقع الرسمي لسورس EG وبوت صانع البوتات الخدمية على تيليجرام مجاناً وبدون حقوق مع استضافة 24 ساعة بدون انقطاع وميزة الإنشاء السريع.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Crect x='12' y='26' width='26' height='7' rx='2' fill='%23d90429'/%3E%3Crect x='12' y='46' width='20' height='7' rx='2' fill='%23d90429'/%3E%3Crect x='12' y='66' width='45' height='7' rx='2' fill='%23d90429'/%3E%3Cpath d='M82 48 H62 V56 H74 C72 64 65 68 57 68 C47 68 41 60 41 50 C41 40 47 32 57 32 C63 32 68 35 71 39 L78 33 C73 27 66 23 57 23 C42 23 32 34 32 50 C32 66 42 77 57 77 C72 77 82 67 82 52 Z' fill='%23111111'/%3E%3Cpath d='M82 48 H62 V56 H74 C72 64 65 68 57 68 V77 C72 77 82 67 82 52 Z' fill='%23d90429'/%3E%3C/svg%3E">
 <style>
+:root{--bg:#050507;--card:rgba(20,20,25,0.75);--border:rgba(255,255,255,0.1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#f5f5f5;font-family:system-ui,sans-serif;line-height:1.8}
-#splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;z-index:2000;transition:opacity 0.6s ease}
-.splash-logo{font-size:65px;font-weight:900;color:#fff;letter-spacing:4px;border:2px solid #222;padding:20px 45px;border-radius:16px;animation:pulseEG 1.3s ease-in-out infinite}
-@keyframes pulseEG{0%{transform:scale(0.92);box-shadow:0 0 0 rgba(255,255,255,0)}50%{transform:scale(1.05);box-shadow:0 0 30px rgba(255,255,255,0.2)}100%{transform:scale(0.92);box-shadow:0 0 0 rgba(255,255,255,0)}}
-.top-bar{max-width:750px;margin:0 auto;padding:15px 20px 0;display:flex;justify-content:flex-end}
-.lang-btn{background:#1a1a1a;color:#fff;border:1px solid #333;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
-.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
-.modal-box{background:#121212;border:1px solid #2c2c2c;border-radius:16px;max-width:550px;width:100%;padding:25px;text-align:center}
-.eg-logo-box{background:#000;border:1px solid #252525;border-radius:12px;padding:12px 30px;display:inline-block;margin-bottom:15px}
-.eg-logo-text{font-size:44px;font-weight:900;color:#fff;letter-spacing:3px}
-.terms-scroll{background:#0a0a0a;border:1px solid #222;border-radius:10px;padding:15px;height:180px;overflow-y:auto;text-align:inherit;font-size:13.5px;color:#ccc;margin:15px 0}
-.agree-btn{background:#fff;color:#000;border:none;padding:12px;font-size:15px;font-weight:bold;border-radius:10px;cursor:pointer;width:100%}
-.container{max-width:750px;margin:0 auto;padding:25px 20px 40px}
-.header{text-align:center;padding-bottom:25px;border-bottom:1px solid #222;margin-bottom:25px}
-.links-section{display:flex;flex-direction:column;gap:12px;margin-bottom:35px}
-.link-card{display:block;background:#141414;border:1px solid #2a2a2a;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-weight:bold;text-align:center}
-.link-card.primary{background:#fff;color:#000}
-.article-box{background:#111;border:1px solid #222;border-radius:16px;padding:25px;margin-bottom:25px}
-.article-box h2{font-size:20px;color:#fff;margin-bottom:12px;border-inline-start:4px solid #fff;padding-inline-start:10px}
-.article-box p,.article-box li{color:#ccc;margin-bottom:10px;font-size:15px}
-.article-box ul{padding-inline-start:20px}
+body{background:var(--bg);color:#f8f9fa;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.85;overflow-x:hidden;background-image:radial-gradient(circle at 50% 0%,rgba(255,255,255,0.07) 0%,transparent 55%),linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:100% 100%,35px 35px,35px 35px}
+#splash{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:2000;transition:opacity 0.6s ease}
+.splash-logo{font-size:68px;font-weight:900;color:#fff;letter-spacing:5px;border:1px solid rgba(255,255,255,0.2);background:linear-gradient(145deg,#111,#000);padding:22px 48px;border-radius:22px;animation:pulseEG 1.4s ease-in-out infinite}
+@keyframes pulseEG{0%,100%{transform:scale(0.95);box-shadow:0 0 15px rgba(255,255,255,0.08)}50%{transform:scale(1.03);box-shadow:0 0 45px rgba(255,255,255,0.25)}}
+.nav{max-width:850px;margin:0 auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.brand-badge{font-weight:900;font-size:18px;letter-spacing:1px;background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:10px;border:1px solid var(--border)}
+.lang-btn{background:rgba(255,255,255,0.08);color:#fff;border:1px solid var(--border);padding:8px 16px;border-radius:10px;cursor:pointer;font-weight:bold;backdrop-filter:blur(10px)}
+.container{max-width:850px;margin:0 auto;padding:20px 20px 50px}
+.hero{text-align:center;padding:40px 20px;background:var(--card);border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(16px);margin-bottom:30px;box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+.eg-logo-box{background:linear-gradient(145deg,#141414,#050505);border:1px solid rgba(255,255,255,0.15);border-radius:18px;padding:15px 38px;display:inline-block;margin-bottom:20px}
+.eg-logo-text{font-size:52px;font-weight:900;background:linear-gradient(to bottom,#ffffff,#a0a0a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:5px 14px;border-radius:50px;font-size:13px;font-weight:bold;margin-bottom:15px}
+.dot{width:8px;height:8px;background:#10b981;border-radius:50%;box-shadow:0 0 8px #10b981}
+.hero h1{font-size:32px;font-weight:800;margin-bottom:12px}
+.hero p{color:#a1a1aa;font-size:16.5px;max-width:600px;margin:0 auto 28px}
+.links-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:550px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:14px;font-weight:bold;font-size:16px;text-decoration:none;transition:0.25s}
+.btn-primary{background:#ffffff;color:#000000;box-shadow:0 0 25px rgba(255,255,255,0.2)}
+.btn-secondary{background:rgba(255,255,255,0.05);color:#ffffff;border:1px solid var(--border)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:30px}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;backdrop-filter:blur(12px)}
+.feat-icon{font-size:26px;margin-bottom:10px;display:block}
+.feat-card h3{font-size:17px;margin-bottom:6px;color:#fff}
+.feat-card p{font-size:14px;color:#a1a1aa}
+.article-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;margin-bottom:25px;backdrop-filter:blur(12px)}
+.article-box h2{font-size:22px;color:#fff;margin-bottom:16px;border-inline-start:4px solid #fff;padding-inline-start:12px}
+.article-box h3{font-size:18.5px;color:#f4f4f5;margin-top:24px;margin-bottom:10px}
+.article-box p,.article-box li{color:#d4d4d8;margin-bottom:12px;font-size:15.5px}
+.article-box ul{padding-inline-start:22px;margin-bottom:15px}
 .en-section{direction:ltr;text-align:left}
-.terms-btn{background:#161616;color:#bbb;border:1px solid #2e2e2e;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:14px;width:100%;margin-bottom:20px;font-weight:bold}
-.footer{text-align:center;color:#666;font-size:14px;padding-top:15px;border-top:1px solid #1c1c1c}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;backdrop-filter:blur(8px)}
+.modal-box{background:#121215;border:1px solid var(--border);border-radius:20px;max-width:520px;width:100%;padding:28px;text-align:center}
+.terms-scroll{background:#09090b;border:1px solid var(--border);border-radius:12px;padding:16px;height:180px;overflow-y:auto;text-align:inherit;font-size:13.5px;color:#ccc;margin:16px 0}
+.terms-btn{background:rgba(255,255,255,0.04);color:#a1a1aa;border:1px solid var(--border);padding:14px;border-radius:12px;cursor:pointer;font-size:14px;width:100%;margin-bottom:20px;font-weight:bold}
+.footer{text-align:center;color:#71717a;font-size:14px;padding-top:15px}
 </style>
 </head>
 <body>
   <div id="splash"><div class="splash-logo">EG</div></div>
-<div class="top-bar"><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">🌐 English</button></div>
+<nav class="nav">
+<div class="brand-badge">SOURCE EG</div>
+<button class="lang-btn" id="langToggle" onclick="toggleLanguage()">🌐 English</button>
+</nav>
 <div class="modal-overlay" id="termsModal">
 <div class="modal-box">
 <h2 id="mTitle">حقوق الطبع والنشر وشروط الاستخدام</h2>
@@ -46,48 +61,65 @@ body{background:#080808;color:#f5f5f5;font-family:system-ui,sans-serif;line-heig
 <p>2. يتم التعامل مع رموز التوكن بتشفير آلي كامل مع إمكانية حذف بوتك في أي وقت بضغطة زر.</p>
 <p>3. يُمنع استخدام البوتات في أي أنشطة مخالفة للقوانين أو الاحتيال أو نشر المحتوى الضار.</p>
 </div>
-<button class="agree-btn" id="mBtn" onclick="closeTerms()">إغلاق</button>
+<button class="btn btn-primary" style="width:100%" id="mBtn" onclick="closeTerms()">إغلاق</button>
 </div>
 </div>
 <div class="container">
-<div class="header">
+<section class="hero">
 <div class="eg-logo-box"><div class="eg-logo-text">EG</div></div>
+<div><span class="status-pill"><span class="dot"></span> <span id="statusText">استضافة 24 ساعة بدون انقطاع</span></span></div>
 <h1 id="mainTitle">سورس - Source EG</h1>
-<p id="mainSub">المنصة البرمجية لصناعة بوتات تيليجرام الخدمية مجاناً وبدون حقوق مع استضافة 24 ساعة بدون انقطاع</p>
+<p id="mainSub">المنصة البرمجية المتكاملة لصناعة بوتات تيليجرام الخدمية مجاناً بالكامل وبدون حقوق مع دعم ميزة الإنشاء السريع.</p>
+<div class="links-grid">
+<a class="btn btn-primary" href="https://t.me" id="btnBot" target="_blank">🤖 الدخول إلى صانع البوتات - EG Maker</a>
+<a class="btn btn-secondary" href="https://t.me" id="btnChannel" target="_blank">📢 القناة الرسمية للسورس - Source EG</a>
+<a class="btn btn-secondary" href="https://t.me" id="btnDev" target="_blank">👨‍💻 التواصل مع المطور الرسمي</a>
 </div>
-<div class="links-section">
-<a class="link-card primary" href="https://t.me" id="btnBot" target="_blank">🤖 الدخول إلى بوت صانع البوتات - EG Maker</a>
-<a class="link-card" href="https://t.me" id="btnChannel" target="_blank">📢 القناة الرسمية لسورس - Source EG</a>
-<a class="link-card" href="https://t.me" id="btnDev" target="_blank">👨‍💻 حساب المطور الرسمي</a>
-</div>
+</section>
 <div id="dynamicContent">
-<div class="article-box">
-<h2>طريقة صناعة بوتك عبر EG Maker</h2>
+<section class="features-grid">
+<div class="feat-card"><span class="feat-icon">⚡</span><h3>الإنشاء السريع في تيليجرام</h3><p>اربط وفعّل بوتك فوراً بضغطة زر واحدة عبر أحدث تقنيات تيليجرام دون خطوات معقدة.</p></div>
+<div class="feat-card"><span class="feat-icon">🛡️</span><h3>أمان وتشفير كامل</h3><p>تشفير تلقائي لرموز التوكن وخصوصية تامة لبياناتك مع إمكانية حذف بوتك في أي وقت.</p></div>
+<div class="feat-card"><span class="feat-icon">💎</span><h3>مجاني وبدون حقوق</h3><p>جميع البوتات الخدمية مجانية 100% وتعمل بحقوقك الخاصة دون إعلانات إجبارية.</p></div>
+</section>
+<section class="article-box">
+<h2>🚀 طريقة صناعة بوتك عبر EG Maker</h2>
 <ul>
-<li><strong>الإنشاء السريع:</strong> يدعم بوتنا ميزة الإنشاء السريع الجديدة في تيليجرام لتشغيل بوتك بضغطة زر.</li>
-<li><strong>عبر BotFather:</strong> استخرج التوكن من @BotFather وأرسله في بوت EG Maker ليعمل فوراً على استضافة 24 ساعة بدون انقطاع.</li>
+<li><strong>الطريقة الأولى (الإنشاء السريع):</strong> افتح بوت الصانع واضغط على زر الإنشاء السريع لتفعيل بوتك تلقائياً في ثوانٍ.</li>
+<li><strong>الطريقة الثانية (عبر @BotFather):</strong> استخرج رمز التوكن المجاني وأرسله داخل بوت <strong>EG Maker</strong> ليعمل مباشرة على استضافة 24 ساعة بدون انقطاع.</li>
 </ul>
+</section>
+<section class="article-box">
+<h2>📖 ما هو سورس - Source EG وبوت EG Maker؟</h2>
+<p>يُعد <strong>سورس EG (Source EG)</strong> مشروعاً برمجياً متكاملاً يهدف إلى تمكين مستخدمي تطبيق تيليجرام وأصحاب القنوات والمجموعات من امتلاك بوتات خدمية احترافية دون الحاجة لخبرة برمجية أو تكاليف مادية. انطلقت فكرة السورس لتكسر احتكار البوتات المدفوعة وتوفر بديلاً نظيفاً وسريعاً للجميع.</p>
+<h3>ما هو بوت صانع البوتات (EG Maker)؟</h3>
+<p>بوت <strong>EG Maker</strong> (@EGmkr_bot) هو المصنع الآلي الرسمي التابع لسورس EG، وقد تم تطويره بأحدث التقنيات البرمجية ليعمل كمنصة شاملة تضم عشرات البوتات الخدمية والترفيهية وإدارة القنوات. يتميز البوت بواجهة سهلة الاستخدام تدعم <strong>ميزة الإنشاء السريع الجديدة في تيليجرام</strong>، مما يتيح لأي شخص تشغيل بوته الخاص خلال ثوانٍ معدودة.</p>
+<h3>لماذا يتفوق سورس Source EG على المصانع التقليدية؟</h3>
+<ul>
+<li><strong>حرية الحقوق الكاملة:</strong> على عكس المصانع الأخرى التي تفرض إعلانات مزعجة أو تضع روابطها إجبارياً في رسائل بوتك، يمنحك EG Maker الحرية الكاملة لوضع اسمك وحقوق قناتك فقط.</li>
+<li><strong>استضافة 24 ساعة بدون انقطاع:</strong> تعتمد جميع البوتات المصنوعة على خوادم سحابية عالية الكفاءة تضمن استجابة فورية واستقراراً دائماً على مدار اليوم دون توقف.</li>
+<li><strong>أعلى معايير الأمان والخصوصية:</strong> يتم تشفير رموز التوكن (Tokens) تلقائياً فور إدخالها، مع منحك صلاحية حذف بوتك وإزالة بياناته في أي لحظة بضغطة زر واحدة.</li>
+<li><strong>تنوع وتحديث مستمر:</strong> يوفر المصنع مكتبة متجددة من البوتات تشمل الذكاء الاصطناعي، حماية القنوات، التحميل من التواصل الاجتماعي، الألعاب التفاعلية، وأدوات التصميم.</li>
+</ul>
+<h3>رؤيتنا لمجتمع تيليجرام</h3>
+<p>نطمح في <strong>Source EG</strong> إلى أن نكون المرجع الأول والموثوق لكل صانع محتوى أو مدير مجتمع يبحث عن أدوات ذكية ومجانية لتطوير قناته وتسهيل إدارة أعماله على تيليجرام بأعلى جودة وأقل مجهود.</p>
+</section>
 </div>
-<div class="article-box">
-<h2>ما هو سورس - Source EG وبوت EG Maker؟</h2>
-<p>يُعد <strong>سورس EG</strong> منصة متكاملة لصناعة بوتات تيليجرام الخدمية مجاناً وبدون إعلانات مزعجة، مع تشفير كامل لبيانات البوتات واستقرار دائم على مدار 24 ساعة بدون انقطاع.</p>
-</div>
-</div>
-<div class="article-box en-section">
-<h2>About Source EG & EG Maker</h2>
-<p><strong>Source EG</strong> is a free platform for creating Telegram utility bots with <strong>24-hour uninterrupted hosting</strong>, quick creation support, and zero forced watermarks.</p>
-</div>
+<section class="article-box en-section">
+<h2>🌐 About Source EG & EG Maker</h2>
+<p><strong>Source EG</strong> is a premier software platform dedicated to empowering Telegram users and channel owners with free, high-performance utility bots without forced watermarks or ads. Powered by <strong>EG Maker</strong> (@EGmkr_bot), our automated factory supports Telegram's latest <strong>Quick Creation</strong> feature and runs on <strong>24-hour uninterrupted hosting</strong> with full token encryption.</p>
+</section>
 <button class="terms-btn" id="openTermsBtn" onclick="openTerms()">📜 شروط الاستخدام وحقوق الطبع والنشر</button>
-<div class="footer">جميع الحقوق محفوظة &copy; 2026 سورس - Source EG</div>
+<footer class="footer">جميع الحقوق محفوظة &copy; 2026 سورس - Source EG | تطوير: EG Debay</footer>
 </div>
 <script>
-window.addEventListener('load',function(){setTimeout(function(){const s=document.getElementById('splash');s.style.opacity='0';setTimeout(function(){s.style.display='none'},600)},1400)});
+window.addEventListener('load',function(){setTimeout(function(){const s=document.getElementById('splash');s.style.opacity='0';setTimeout(function(){s.style.display='none'},600)},1300)});
 let isAr=true;
 const arD=document.getElementById('dynamicContent').innerHTML;
-const enD='<div class="article-box"><h2>How to Create Your Bot</h2><p>Use Telegram Quick Creation inside EG Maker or send your token from @BotFather to launch your bot instantly with 24-hour uninterrupted hosting.</p></div>';
+const enD='<section class="features-grid"><div class="feat-card"><span class="feat-icon">⚡</span><h3>Quick Creation</h3><p>Launch your bot in seconds using Telegram\'s latest quick-creation flow.</p></div><div class="feat-card"><span class="feat-icon">🛡️</span><h3>Full Encryption</h3><p>Automatic token security with instant deletion anytime.</p></div><div class="feat-card"><span class="feat-icon">💎</span><h3>100% Free</h3><p>Zero fees and no forced watermarks on your bots.</p></div></section><section class="article-box"><h2>📖 What is Source EG & EG Maker?</h2><p><strong>Source EG</strong> is a comprehensive programming project designed to provide free, reliable Telegram bots without coding experience. <strong>EG Maker</strong> (@EGmkr_bot) is our official automated bot factory offering dozens of utility, AI, and channel management bots with <strong>24-hour uninterrupted hosting</strong> and full custom branding.</p></section>';
 function openTerms(){document.getElementById('termsModal').style.display='flex'}
 function closeTerms(){document.getElementById('termsModal').style.display='none'}
-function toggleLanguage(){isAr=!isAr;document.getElementById('htmlTag').setAttribute('dir',isAr?'rtl':'ltr');document.getElementById('langToggle').innerText=isAr?'🌐 English':'🌐 العربية';document.getElementById('mainTitle').innerText=isAr?'سورس - Source EG':'Source EG - Bot Maker';document.getElementById('btnBot').innerText=isAr?'🤖 الدخول إلى بوت صانع البوتات - EG Maker':'🤖 Open Bot Maker - EG Maker';document.getElementById('btnChannel').innerText=isAr?'📢 القناة الرسمية لسورس - Source EG':'📢 Official Channel - Source EG';document.getElementById('openTermsBtn').innerText=isAr?'📜 شروط الاستخدام وحقوق الطبع والنشر':'📜 Terms of Use & Copyright';document.getElementById('dynamicContent').innerHTML=isAr?arD:enD}
+function toggleLanguage(){isAr=!isAr;document.getElementById('htmlTag').setAttribute('dir',isAr?'rtl':'ltr');document.getElementById('langToggle').innerText=isAr?'🌐 English':'🌐 العربية';document.getElementById('statusText').innerText=isAr?'استضافة 24 ساعة بدون انقطاع':'24-Hour Uninterrupted Hosting';document.getElementById('mainTitle').innerText=isAr?'سورس - Source EG':'Source EG - Bot Maker';document.getElementById('mainSub').innerText=isAr?'المنصة البرمجية المتكاملة لصناعة بوتات تيليجرام الخدمية مجاناً بالكامل وبدون حقوق مع دعم ميزة الإنشاء السريع.':'The complete platform for creating free Telegram utility bots with quick creation and zero watermarks.';document.getElementById('btnBot').innerText=isAr?'🤖 الدخول إلى صانع البوتات - EG Maker':'🤖 Open Bot Maker - EG Maker';document.getElementById('btnChannel').innerText=isAr?'📢 القناة الرسمية للسورس - Source EG':'📢 Official Channel - Source EG';document.getElementById('btnDev').innerText=isAr?'👨‍💻 التواصل مع المطور الرسمي':'👨‍💻 Contact Official Developer';document.getElementById('openTermsBtn').innerText=isAr?'📜 شروط الاستخدام وحقوق الطبع والنشر':'📜 Terms of Use & Copyright';document.getElementById('dynamicContent').innerHTML=isAr?arD:enD}
 </script>
 </body>
 </html>
